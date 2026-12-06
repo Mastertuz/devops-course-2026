@@ -32,8 +32,9 @@ ssh -i ~/.ssh/devops_vm -N -o ExitOnForwardFailure=yes \
 
 ## Дашборд
 
-`dashboard.json` - экспорт дашборда «DevOps VM - Димитров» (пять панелей: VM CPU,
-VM RAM, Container CPU, Container RAM, Targets). Импорт: Dashboards -> New -> Import;
+`dashboard.json` - экспорт дашборда «DevOps VM - Димитров» (пять обязательных панелей:
+VM CPU, VM RAM, Container CPU, Container RAM, Targets и факультативная панель-индикатор отказа cAdvisor
+`up{job="cadvisor"} == bool 0`). Импорт: Dashboards -> New -> Import;
 источник данных с `uid: prometheus-lab` создаётся файлом `datasources.yml`.
 
 ## Данные

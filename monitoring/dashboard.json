@@ -262,6 +262,59 @@
       ],
       "title": "Targets",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-lab"
+      },
+      "description": "0 - штатно, 1 - опрос cAdvisor завершился отказом (оператор == bool превращает фильтр в число); пустой результат не равен нулю",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 1,
+            "showPoints": "auto",
+            "spanNulls": false
+          },
+          "max": 1,
+          "min": 0,
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-lab"
+          },
+          "editorMode": "code",
+          "expr": "up{job=\"cadvisor\"} == bool 0",
+          "legendFormat": "{{job}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "cAdvisor down (0 = норма, 1 = отказ)",
+      "type": "timeseries"
     }
   ],
   "refresh": "15s",
@@ -277,5 +330,5 @@
   "timezone": "browser",
   "title": "DevOps VM — Димитров",
   "uid": "devops-vm-dimitrov",
-  "version": 1
+  "version": 2
 }
